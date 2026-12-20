@@ -1,0 +1,21 @@
+[project]
+name = "weekly-planner"
+version = "0.1.0"
+description = "A LangGraph multi-agent weekly planning system"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "langgraph>=0.3",
+    "langchain-core>=0.3",
+    "langchain-openai>=0.3",
+    "openai>=1.70",
+    "pydantic>=2.10",
+    "streamlit>=1.42",
+    "uvicorn[standard]>=0.34",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.28",
+]

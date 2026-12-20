@@ -1,0 +1,10 @@
+fastapi>=0.115
+langgraph>=0.3
+langchain-core>=0.3
+langchain-openai>=0.3
+openai>=1.70
+pydantic>=2.10
+streamlit>=1.42
+uvicorn[standard]>=0.34
+pytest>=8.3
+httpx>=0.28
