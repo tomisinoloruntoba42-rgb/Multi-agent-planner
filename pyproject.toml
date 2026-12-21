@@ -12,6 +12,8 @@ dependencies = [
     "pydantic>=2.10",
     "streamlit>=1.42",
     "uvicorn[standard]>=0.34",
+    "google-auth-oauthlib>=1.2",
+    "requests>=2.32",
 ]
 
 [project.optional-dependencies]

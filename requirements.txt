@@ -8,3 +8,5 @@ streamlit>=1.42
 uvicorn[standard]>=0.34
 pytest>=8.3
 httpx>=0.28
+google-auth-oauthlib>=1.2
+requests>=2.32

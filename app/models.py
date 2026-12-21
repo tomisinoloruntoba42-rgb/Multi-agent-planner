@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class Goal(BaseModel):
@@ -35,6 +36,13 @@ class PlannerRequest(BaseModel):
     )
     constraints: list[str] = Field(default_factory=list)
 
+    @field_validator("week_start")
+    @classmethod
+    def validate_week_start(cls, value: str) -> str:
+        if date.fromisoformat(value).weekday() != 0:
+            raise ValueError("week_start must be a Monday")
+        return value
+
 
 class PlanEvent(BaseModel):
     day: str
@@ -51,3 +59,15 @@ class WeeklyPlan(BaseModel):
     events: list[PlanEvent]
     conflicts: list[str]
     resolution_notes: list[str]
+
+
+class CalendarStatus(BaseModel):
+    configured: bool
+    connected: bool
+
+
+class CalendarSyncResult(BaseModel):
+    plan_id: str
+    created: int
+    already_synced: int
+    links: list[str]
