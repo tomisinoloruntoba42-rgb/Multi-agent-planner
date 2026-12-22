@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import logging
 import uuid
 from datetime import date
 
 from fastapi import FastAPI, HTTPException
 from google.auth.exceptions import OAuthError
+from openai import OpenAIError
 import requests
 
 from app.agents import build_planner_graph, optional_llm_review
@@ -27,6 +29,7 @@ from app.models import (
 
 
 initialize_database()
+logger = logging.getLogger(__name__)
 app = FastAPI(
     title="Weekly Multi-Agent Planner",
     version="0.1.0",
@@ -84,7 +87,17 @@ def get_calendar_events(week_start: date):
 @app.post("/plans", response_model=WeeklyPlan)
 def create_plan(request: PlannerRequest):
     result = planner_graph.invoke({"request": request})
-    debate = optional_llm_review(request, result["debate"])
+    try:
+        debate = optional_llm_review(request, result["debate"])
+    except OpenAIError as exc:
+        logger.warning(
+            "OpenAI review failed; returning the deterministic plan (%s)",
+            type(exc).__name__,
+        )
+        debate = [
+            "OpenAI review unavailable; a deterministic plan was returned. "
+            "Check OPENAI_MODEL and API access."
+        ]
 
     plan_id = str(uuid.uuid4())
     plan = WeeklyPlan(

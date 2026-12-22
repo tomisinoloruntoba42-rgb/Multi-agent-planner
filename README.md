@@ -12,20 +12,20 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 notepad .env
 # Set OPENAI_API_KEY to your key, then save and close Notepad.
 
-python -m uvicorn app.main:app --reload --env-file .env
+python -m uvicorn app.main:app --reload --env-file .env --port 8001
 ```
 
 Create an API key in your OpenAI account and put it only in `.env`, for example:
 
 ```text
 OPENAI_API_KEY=your-key
-OPENAI_MODEL=gpt-5-mini
+OPENAI_MODEL=gpt-6-luna
 ```
 
 Keep `.env` private; do not share or commit it. Restart the API after changing it.
 Without an API key, the planner still works but skips the OpenAI review.
 
-Open `http://127.0.0.1:8000/docs` for the API.
+Open `http://127.0.0.1:8001/docs` for the API.
 
 In another terminal:
 
@@ -33,7 +33,7 @@ In another terminal:
 streamlit run app/ui.py
 ```
 
-Open `http://localhost:8501`. The UI uses the local API at `http://127.0.0.1:8000` by default, which is required for the desktop Google OAuth flow. If you intentionally want to use another API for planning, set `PLANNER_API_URL` before starting Streamlit; Google Calendar OAuth requires the API to run on the same machine as the browser.
+Open `http://localhost:8501`. The UI uses the local API at `http://127.0.0.1:8001` by default, which is required for the desktop Google OAuth flow. If you intentionally want to use another API for planning, set `PLANNER_API_URL` before starting Streamlit; Google Calendar OAuth requires the API to run on the same machine as the browser.
 
 ## Google Calendar
 

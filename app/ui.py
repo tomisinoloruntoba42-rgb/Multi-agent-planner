@@ -12,7 +12,7 @@ st.set_page_config(page_title="Weekly Multi-Agent Planner", layout="wide")
 st.title("Weekly Multi-Agent Planner")
 st.caption("Goals, meetings, and fitness agents debate a weekly schedule.")
 
-api_url = os.getenv("PLANNER_API_URL", "http://127.0.0.1:8000")
+api_url = os.getenv("PLANNER_API_URL", "http://127.0.0.1:8001")
 
 with st.sidebar:
     st.header("Plan inputs")
@@ -67,7 +67,7 @@ with st.sidebar:
                 "The API is running, but it has no Calendar routes yet. "
                 "Restart it to load the Calendar sync changes."
             )
-            st.code("python -m uvicorn app.main:app --reload --env-file .env")
+            st.code("python -m uvicorn app.main:app --reload --env-file .env --port 8001")
         else:
             st.error(f"Calendar status returned HTTP {status_code}: {exc}")
     except requests.RequestException as exc:

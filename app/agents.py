@@ -190,8 +190,7 @@ def optional_llm_review(request: PlannerRequest, debate: list[str]) -> list[str]
         return debate
 
     model = ChatOpenAI(
-        model=os.getenv("OPENAI_MODEL", "gpt-5-mini"),
-        temperature=0.2,
+        model=os.getenv("OPENAI_MODEL", "gpt-6-luna"),
     )
     prompt = (
         "Critique this weekly plan for overbooking and missed priorities. "
