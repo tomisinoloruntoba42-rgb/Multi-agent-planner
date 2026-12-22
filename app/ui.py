@@ -12,8 +12,7 @@ st.set_page_config(page_title="Weekly Multi-Agent Planner", layout="wide")
 st.title("Weekly Multi-Agent Planner")
 st.caption("Goals, meetings, and fitness agents debate a weekly schedule.")
 
-api_url = os.getenv("PLANNER_API_URL",
-                    "https://multi-agent-planner-t8za.onrender.com")
+api_url = os.getenv("PLANNER_API_URL", "http://127.0.0.1:8000")
 
 with st.sidebar:
     st.header("Plan inputs")
@@ -60,9 +59,20 @@ with st.sidebar:
         )
         calendar_status_response.raise_for_status()
         calendar_status = calendar_status_response.json()
-    except requests.RequestException:
+    except requests.HTTPError as exc:
         calendar_status = None
-        st.caption("Start the planner API to manage Google Calendar.")
+        status_code = exc.response.status_code if exc.response is not None else 0
+        if status_code == 404:
+            st.warning(
+                "The API is running, but it has no Calendar routes yet. "
+                "Restart it to load the Calendar sync changes."
+            )
+            st.code("python -m uvicorn app.main:app --reload --env-file .env")
+        else:
+            st.error(f"Calendar status returned HTTP {status_code}: {exc}")
+    except requests.RequestException as exc:
+        calendar_status = None
+        st.caption(f"Cannot reach the planner API at {api_url}: {exc}")
 
     if calendar_status and not calendar_status["configured"]:
         st.caption("Add a Google OAuth desktop client file as credentials.json.")

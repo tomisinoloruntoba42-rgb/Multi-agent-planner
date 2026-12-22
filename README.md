@@ -33,7 +33,7 @@ In another terminal:
 streamlit run app/ui.py
 ```
 
-Open `http://localhost:8501`.
+Open `http://localhost:8501`. The UI uses the local API at `http://127.0.0.1:8000` by default, which is required for the desktop Google OAuth flow. If you intentionally want to use another API for planning, set `PLANNER_API_URL` before starting Streamlit; Google Calendar OAuth requires the API to run on the same machine as the browser.
 
 ## Google Calendar
 
