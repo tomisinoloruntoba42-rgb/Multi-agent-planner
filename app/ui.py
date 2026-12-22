@@ -12,7 +12,8 @@ st.set_page_config(page_title="Weekly Multi-Agent Planner", layout="wide")
 st.title("Weekly Multi-Agent Planner")
 st.caption("Goals, meetings, and fitness agents debate a weekly schedule.")
 
-api_url = os.getenv("PLANNER_API_URL", "http://127.0.0.1:8000")
+api_url = os.getenv("PLANNER_API_URL",
+                    "https://multi-agent-planner-t8za.onrender.com")
 
 with st.sidebar:
     st.header("Plan inputs")
@@ -36,7 +37,8 @@ with st.sidebar:
     minutes = st.slider("Minutes per session", 15, 180, 45)
     preferred = st.multiselect(
         "Preferred days",
-        ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        ["Monday", "Tuesday", "Wednesday", "Thursday",
+            "Friday", "Saturday", "Sunday"],
         ["Tuesday", "Thursday", "Saturday"],
     )
 
@@ -44,7 +46,8 @@ with st.sidebar:
     meeting_title = st.text_input("Title", "Team sync")
     meeting_day = st.selectbox(
         "Day",
-        ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        ["Monday", "Tuesday", "Wednesday", "Thursday",
+            "Friday", "Saturday", "Sunday"],
     )
     meeting_start = st.text_input("Start", "11:00")
     meeting_end = st.text_input("End", "12:00")
@@ -90,7 +93,8 @@ with st.sidebar:
                 st.success("Google Calendar connected.")
                 st.rerun()
             except requests.RequestException as exc:
-                detail = exc.response.text if exc.response is not None else str(exc)
+                detail = exc.response.text if exc.response is not None else str(
+                    exc)
                 st.error(f"Could not connect Google Calendar: {detail}")
 
 
@@ -172,7 +176,8 @@ if st.button("Build weekly plan", type="primary"):
         st.session_state["current_plan"] = response.json()
         st.success("Weekly plan created")
     except requests.RequestException as exc:
-        detail = api_error(exc.response) if exc.response is not None else str(exc)
+        detail = api_error(
+            exc.response) if exc.response is not None else str(exc)
         st.error(f"Could not create the plan: {detail}")
 
 
@@ -186,7 +191,8 @@ if plan:
     st.header("Weekly plan")
     event_rows = plan["events"]
     if event_rows:
-        st.dataframe(pd.DataFrame(event_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(event_rows),
+                     use_container_width=True, hide_index=True)
     if plan["conflicts"]:
         st.warning("\n".join(f"- {item}" for item in plan["conflicts"]))
     if plan["resolution_notes"]:
@@ -210,5 +216,6 @@ if plan:
                 for link in sync_result["links"]:
                     st.link_button("Open calendar event", link)
             except requests.RequestException as exc:
-                detail = api_error(exc.response) if exc.response is not None else str(exc)
+                detail = api_error(
+                    exc.response) if exc.response is not None else str(exc)
                 st.error(f"Could not sync plan to Google Calendar: {detail}")
